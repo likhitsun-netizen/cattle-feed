@@ -374,7 +374,7 @@ function viewGroups(){
 function viewSet(){
   const G=cg();
   const ed=list=>`<div class="edgrid">${list.map(it=>`<div class="edi"><div class="er3"><button class="icb" id="ib-${esc(it.id)}" data-pick="${esc(it.id)}" aria-label="เปลี่ยนรูป ${esc(it.name)}" aria-expanded="false">${iconFor(it)}</button><input data-nm="${esc(it.id)}" value="${esc(it.name)}" placeholder="ชื่อส่วนผสม" aria-label="ชื่อส่วนผสม"><button class="btn del" data-del="${esc(it.id)}">ลบ</button></div><div class="pick" id="pk-${esc(it.id)}" hidden>${Object.keys(IC).map(k=>`<button data-setic="${k}" data-it="${esc(it.id)}" aria-label="${ICL[k]}" aria-pressed="${icKey(it)===k}">${svgIc(k,'')}<span>${ICL[k]}</span></button>`).join('')}</div></div>`).join('')}</div>`;
-  return `<div class="mx"><div class="mxL">`+chips()+`<div class="panel"><h2>ข้อมูล</h2><div class="acts" style="margin-top:0"><button class="btn" data-a="clear">ล้าง % กลุ่มนี้</button><button class="btn" data-a="ex">ใส่ตัวอย่างใหม่ทั้งหมด</button></div><p class="hint" style="margin-top:10px">แอปจำข้อมูลไว้ในเครื่องนี้อัตโนมัติ เปิดจากเครื่องอื่นจะยังไม่เห็น</p></div><div class="panel"><h2>สั่งด้วยเสียง</h2><p class="hint">กดปุ่มไมค์ที่แถบเขียวด้านล่าง แล้วพูด เช่น</p><ul class="vlist hint"><li>“ฟาง 30 เปอร์เซ็นต์”</li><li>“เพิ่มรำข้าว 2” หรือ “ลดเกลือ 1”</li><li>“ปิดกากเบียร์” / “เปิดกากเบียร์”</li><li>“วัวท้อง 5 ตัว ตัวละ 8 กิโล วันละ 2 มื้อ”</li><li>“เลือกวัวป่วย” · “หน้าทั้งฝูง” · “สรุปการชั่ง”</li></ul><p class="hint" style="margin-top:8px">ต้องต่ออินเทอร์เน็ต ถ้าฟังผิด กด “เอาคืน” ได้</p></div><div class="panel"><h2>ลองดูหน้าตาแบบจอคอม</h2><p class="hint">ย่อหน้าจอคอมให้พอดีมือถือ ตัวหนังสือจะเล็กลง ใช้ดูหน้าตาเท่านั้น</p><button class="btn pri" data-a="fd" style="margin-top:10px;width:100%">ดูแบบจอคอม</button></div>`+`</div><div class="mxR">`+`<div class="panel"><h2>รายการส่วนผสม · ${esc(G.name)}</h2><p class="hint">แตะรูปเพื่อเปลี่ยนเป็นรูปอื่น</p><h3 class="sec" style="margin-top:4px">ส่วนผสมหลัก</h3>${ed(G.items.filter(i=>!i.g))}<button class="btn add" data-add="0">+ เพิ่มส่วนผสมหลัก</button><h3 class="sec">ใช้แทนกันได้</h3>${ed(G.items.filter(i=>i.g))}<button class="btn add" data-add="1">+ เพิ่มในกลุ่มใช้แทนกันได้</button></div>`+`</div></div>`;
+  return `<div class="mx"><div class="mxL">`+chips()+`<div class="panel"><h2>ข้อมูล</h2><div class="acts" style="margin-top:0"><button class="btn" data-a="clear">ล้าง % กลุ่มนี้</button><button class="btn" data-a="ex">ใส่ตัวอย่างใหม่ทั้งหมด</button></div><p class="hint" style="margin-top:10px">แอปจำข้อมูลไว้ในเครื่องนี้อัตโนมัติ เปิดจากเครื่องอื่นจะยังไม่เห็น</p></div><div class="panel"><h2>สั่งด้วยเสียง</h2><p class="hint">กดปุ่มไมค์ที่แถบเขียวด้านล่าง แล้วพูด เช่น</p><ul class="vlist hint"><li>“ฟาง 30 เปอร์เซ็นต์”</li><li>“เพิ่มรำข้าว 2” หรือ “ลดเกลือ 1”</li><li>“ปิดกากเบียร์” / “เปิดกากเบียร์”</li><li>“วัวท้อง 5 ตัว ตัวละ 8 กิโล วันละ 2 มื้อ”</li><li>“เลือกวัวป่วย” · “หน้าทั้งฝูง” · “สรุปการชั่ง”</li></ul><p class="hint" style="margin-top:8px">กดไมค์ 1 ครั้งแล้วพูด พูดเสร็จกดไมค์อีกครั้งเพื่อสั่ง ต้องต่ออินเทอร์เน็ต ถ้าฟังผิด กด “เอาคืน” ได้</p></div><div class="panel"><h2>ลองดูหน้าตาแบบจอคอม</h2><p class="hint">ย่อหน้าจอคอมให้พอดีมือถือ ตัวหนังสือจะเล็กลง ใช้ดูหน้าตาเท่านั้น</p><button class="btn pri" data-a="fd" style="margin-top:10px;width:100%">ดูแบบจอคอม</button></div>`+`</div><div class="mxR">`+`<div class="panel"><h2>รายการส่วนผสม · ${esc(G.name)}</h2><p class="hint">แตะรูปเพื่อเปลี่ยนเป็นรูปอื่น</p><h3 class="sec" style="margin-top:4px">ส่วนผสมหลัก</h3>${ed(G.items.filter(i=>!i.g))}<button class="btn add" data-add="0">+ เพิ่มส่วนผสมหลัก</button><h3 class="sec">ใช้แทนกันได้</h3>${ed(G.items.filter(i=>i.g))}<button class="btn add" data-add="1">+ เพิ่มในกลุ่มใช้แทนกันได้</button></div>`+`</div></div>`;
 }
 let DESK=null,instState='unavailable';
 function instUI(){
@@ -573,19 +573,34 @@ function vRun(raw){
   render();save();
   return {msg:done.join(' · '),undo:()=>{S=old;render();save()}};
 }
-let vRec=null;
+let vRec=null,vWant=false,vBuf=[],vLive='',vErr=false;
+function vShow(t){clearTimeout(toastT);undoFn=null;$('undo').hidden=true;$('tmsg').textContent=t;$('toast').hidden=false}
+function vUI(on){const b=$('mic');b.classList.toggle('rec',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'หยุดฟัง':'สั่งด้วยเสียง')}
+function vFinish(){
+  vUI(false);vRec=null;
+  const heard=(vBuf.join(' ')+' '+vLive).replace(/\s+/g,' ').trim();vBuf=[];vLive='';
+  if(!heard){toast('ไม่ได้ยินเสียง ลองกดไมค์แล้วพูดใหม่',null);return}
+  const x=vRun(heard);
+  toast(x.undo?`“${heard}” → ${x.msg}`:x.msg,x.undo||null);
+}
+function vListen(){
+  const r=new SR();vRec=r;r.lang='th-TH';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)vBuf.push(t);else live+=t}vLive=live;
+    const sofar=(vBuf.join(' ')+' '+vLive).trim();vShow(sofar?`กำลังฟัง: “${sofar}” · พูดเสร็จกดไมค์อีกครั้ง`:'กำลังฟัง… พูดเสร็จแล้วกดไมค์อีกครั้ง')};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){vErr=true;vWant=false;vBuf=[];vLive='';toast('ยังใช้ไมค์ไม่ได้ ลองกดอนุญาตไมค์ หรือเปิดลิงก์แอปในเบราว์เซอร์',null);return}
+    if(e.error==='network'){vErr=true;vWant=false;vBuf=[];vLive='';toast('สั่งด้วยเสียงต้องต่ออินเทอร์เน็ต',null);return}};
+  r.onend=()=>{if(vLive){vBuf.push(vLive);vLive=''}
+    if(vWant){try{vListen()}catch(e){vWant=false;vFinish()}return}
+    if(vErr){vErr=false;vUI(false);vRec=null;return}
+    if(vRec===r||vRec===null)vFinish()};
+  r.start();
+}
 function vStart(){
-  const b=$('mic');
   if(!SR){toast('เครื่องหรือเบราว์เซอร์นี้ยังสั่งด้วยเสียงไม่ได้ ลองเปิดใน Chrome, Edge หรือ Safari',null);return}
-  if(vRec){vRec.stop();return}
-  const r=new SR();vRec=r;r.lang='th-TH';r.interimResults=false;r.maxAlternatives=3;
-  b.classList.add('rec');b.setAttribute('aria-pressed','true');toast('กำลังฟัง… พูดได้เลย',null);
-  r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);let res=null;
-    for(const a of alts){const x=vRun(a);if(x.undo){res={...x,heard:a};break}if(!res)res={...x,heard:a}}
-    toast(res.undo?`“${res.heard}” → ${res.msg}`:res.msg,res.undo||null)};
-  r.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'ยังใช้ไมค์ไม่ได้ ลองกดอนุญาตไมค์ หรือเปิดลิงก์แอปในเบราว์เซอร์':e.error==='no-speech'?'ไม่ได้ยินเสียง ลองกดไมค์แล้วพูดใหม่':e.error==='network'?'สั่งด้วยเสียงต้องต่ออินเทอร์เน็ต':'สั่งด้วยเสียงไม่สำเร็จ ลองใหม่อีกครั้ง',null)};
-  r.onend=()=>{vRec=null;b.classList.remove('rec');b.setAttribute('aria-pressed','false')};
-  try{r.start()}catch(e){vRec=null;b.classList.remove('rec');toast('สั่งด้วยเสียงไม่สำเร็จ ลองใหม่อีกครั้ง',null)}
+  if(vWant){vWant=false;if(vRec){try{vRec.stop()}catch(e){vFinish()}}else vFinish();return}
+  vWant=true;vErr=false;vBuf=[];vLive='';vUI(true);vShow('กำลังฟัง… พูดเสร็จแล้วกดไมค์อีกครั้ง');
+  try{vListen()}catch(e){vWant=false;vUI(false);vRec=null;toast('สั่งด้วยเสียงไม่สำเร็จ ลองใหม่อีกครั้ง',null)}
 }
 $('mic').addEventListener('click',vStart);
 }
