@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>วิธีเอาแอปอาหารวัวไว้บนมือถือ</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#2e7d46">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#2e7d46;--gd:#1f5f33;--gl:#e6f4e8;--ink:#1c2a1f;--mut:#56655a;--line:#d7e3d9;--bg:#f3f8f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Sarabun,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.top{background:var(--g);color:#fff;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.top img{width:64px;height:64px;border-radius:16px;flex:none;background:#fff}
+h1{font:600 24px/1.3 Kanit,sans-serif;margin:0}
+.top p{margin:4px 0 0;opacity:.9;font-size:16px}
+.tabs{display:flex;gap:8px;margin:16px 0 4px}
+.tabs button{flex:1;min-height:52px;border-radius:26px;border:2px solid var(--g);background:#fff;color:var(--g);font:600 18px Kanit,sans-serif}
+.tabs [aria-selected=true]{background:var(--g);color:#fff}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.n{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 22px Kanit,sans-serif}
+.step h2{font:600 20px/1.35 Kanit,sans-serif;margin:6px 0 0}
+.step p{margin:0;color:var(--mut);grid-column:2}
+.step svg{grid-column:1/-1;width:100%;max-width:300px;height:auto;margin:8px auto 0;display:block}
+b.k{background:var(--gl);color:var(--gd);padding:0 8px;border-radius:8px;white-space:nowrap}
+.ok{background:var(--gl);border-radius:22px;padding:16px;margin-top:14px;text-align:center}
+.ok h2{font:600 20px Kanit,sans-serif;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:26px;background:var(--g);color:#fff;text-decoration:none;font:600 18px Kanit,sans-serif;margin-top:8px}
+.note{font-size:16px;color:var(--mut);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="icon-192.png" alt=""><div><h1>เอาแอปอาหารวัว<br>ไว้บนมือถือ</h1><p>ทำครั้งเดียว ใช้เวลาไม่ถึง 1 นาที</p></div></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-ios" aria-selected="true" aria-controls="ios">ไอโฟน</button>
+    <button role="tab" id="t-and" aria-selected="false" aria-controls="and">แอนดรอยด์</button>
+  </div>
+
+  <section id="ios" role="tabpanel" aria-labelledby="t-ios">
+    <div class="step"><div class="n">1</div><h2>เปิดลิงก์นี้ในแอป <b class="k">Safari</b></h2>
+      <p>Safari คือรูปเข็มทิศสีฟ้า ถ้าเปิดจาก LINE ให้กด ⋯ แล้วเลือก "เปิดใน Safari"</p>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="110" y="10" width="80" height="80" rx="18" fill="#fff" stroke="#d7e3d9" stroke-width="2"/><circle cx="150" cy="50" r="30" fill="#1a8cff"/><circle cx="150" cy="50" r="26" fill="none" stroke="#fff" stroke-width="2"/><path d="M150 30l7 20-7 20-7-20z" fill="#fff"/><path d="M150 30l7 20h-14z" fill="#ff3b30"/><text x="150" y="112" text-anchor="middle" font-size="16" fill="#56655a" font-family="Sarabun">Safari</text></svg></div>
+
+    <div class="step"><div class="n">2</div><h2>กดปุ่ม <b class="k">แชร์</b> ด้านล่าง</h2>
+      <p>เป็นรูปสี่เหลี่ยมมีลูกศรชี้ขึ้น อยู่แถบล่างของจอ (บางเครื่องอยู่ด้านบน)</p>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="10" y="30" width="280" height="64" rx="16" fill="#f2f2f4" stroke="#d7e3d9"/><g stroke="#8a8a8e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M48 54l-8 8 8 8"/><path d="M90 54l8 8-8 8"/><rect x="232" y="50" width="22" height="22" rx="4"/><rect x="236" y="46" width="22" height="22" rx="4"/></g><circle cx="150" cy="62" r="26" fill="#e6f4e8" stroke="#2e7d46" stroke-width="3"/><g stroke="#1a73e8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M141 58v13h18V58"/><path d="M150 64V47M144 52l6-6 6 6"/></g></svg></div>
+
+    <div class="step"><div class="n">3</div><h2>เลื่อนลง แล้วกด <b class="k">เพิ่มไปยังหน้าจอโฮม</b></h2>
+      <p>ภาษาอังกฤษเขียนว่า Add to Home Screen มีรูปสี่เหลี่ยมมีเครื่องหมาย +</p>
+      <svg viewBox="0 0 300 150" aria-hidden="true"><rect x="10" y="6" width="280" height="138" rx="16" fill="#fff" stroke="#d7e3d9"/><g font-family="Sarabun" font-size="16" fill="#1c2a1f"><text x="30" y="38">คัดลอก</text><rect x="22" y="56" width="256" height="40" rx="10" fill="#e6f4e8" stroke="#2e7d46" stroke-width="2"/><text x="30" y="82" font-weight="600">เพิ่มไปยังหน้าจอโฮม</text><text x="30" y="126">เพิ่มบุ๊กมาร์ก</text></g><g stroke="#8a8a8e" stroke-width="2.4" fill="none"><rect x="248" y="26" width="16" height="16" rx="3"/><rect x="246" y="66" width="20" height="20" rx="4" stroke="#1c2a1f"/><path d="M256 70v12M250 76h12" stroke="#1c2a1f"/><path d="M250 114h12v14l-6-4-6 4z"/></g><line x1="22" y1="50" x2="278" y2="50" stroke="#eee"/><line x1="22" y1="102" x2="278" y2="102" stroke="#eee"/></svg></div>
+
+    <div class="step"><div class="n">4</div><h2>กด <b class="k">เพิ่ม</b> มุมขวาบน</h2>
+      <p>ชื่อจะขึ้นเป็น "อาหารวัว" ให้เองแล้ว ไม่ต้องพิมพ์อะไร</p>
+      <svg viewBox="0 0 300 110" aria-hidden="true"><rect x="10" y="6" width="280" height="98" rx="16" fill="#fff" stroke="#d7e3d9"/><g font-family="Sarabun" font-size="16"><text x="26" y="36" fill="#1a73e8">ยกเลิก</text><text x="150" y="36" text-anchor="middle" font-weight="600" fill="#1c2a1f">เพิ่มไปยังหน้าจอโฮม</text><rect x="226" y="16" width="56" height="30" rx="10" fill="#e6f4e8" stroke="#2e7d46" stroke-width="2"/><text x="254" y="37" text-anchor="middle" font-weight="600" fill="#1a73e8">เพิ่ม</text><text x="84" y="80" fill="#1c2a1f">อาหารวัว</text></g><clipPath id="ic"><rect x="26" y="56" width="44" height="44" rx="10"/></clipPath><rect x="26" y="56" width="44" height="44" rx="10" fill="#2e7d46"/><image href="apple-touch-icon.png" x="26" y="56" width="44" height="44" clip-path="url(#ic)"/></svg></div>
+
+    <div class="ok"><h2>เสร็จแล้ว</h2>ไอคอนวัว <b>อาหารวัว</b> จะอยู่บนหน้าจอไอโฟน กดเปิดได้เหมือนแอปทั่วไป</div>
+  </section>
+
+  <section id="and" role="tabpanel" aria-labelledby="t-and" hidden>
+    <div class="step"><div class="n">1</div><h2>เปิดลิงก์นี้ในแอป <b class="k">Chrome</b></h2>
+      <p>Chrome คือรูปวงกลมสีแดง เหลือง เขียว ถ้าเปิดจาก LINE ให้กด ⋮ แล้วเลือก "เปิดในเบราว์เซอร์"</p></div>
+    <div class="step"><div class="n">2</div><h2>กดปุ่ม <b class="k">⋮</b> มุมขวาบน</h2><p>เป็นจุดสามจุดเรียงลงมา</p></div>
+    <div class="step"><div class="n">3</div><h2>กด <b class="k">เพิ่มลงในหน้าจอหลัก</b></h2><p>บางเครื่องเขียนว่า "ติดตั้งแอป" หรือ Add to Home screen</p></div>
+    <div class="step"><div class="n">4</div><h2>กด <b class="k">เพิ่ม</b> หรือ <b class="k">ติดตั้ง</b></h2><p>ไอคอนวัวจะขึ้นบนหน้าจอหลัก</p></div>
+    <div class="ok"><h2>เสร็จแล้ว</h2>กดไอคอนวัว <b>อาหารวัว</b> เพื่อเปิดใช้</div>
+  </section>
+
+  <div style="text-align:center;margin-top:18px"><a class="btn" href="./">เปิดแอปอาหารวัว</a></div>
+  <p class="note">ทำแค่ครั้งเดียว ครั้งต่อไปกดไอคอนวัวได้เลย ถ้าแอปมีหน้าตาใหม่ ไอคอนเดิมจะเปิดแบบใหม่ให้เอง ข้อมูลที่ใส่จะจำไว้ในเครื่องนั้นเครื่องเดียว</p>
+</div>
+<script>
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach(t=>t.addEventListener('click',()=>pick(t)));
+if(/android/i.test(navigator.userAgent))pick(tabs[1]);}
+</script>
+</body>
+</html>
