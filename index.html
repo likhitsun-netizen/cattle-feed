@@ -202,6 +202,13 @@ html.fd .edgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mix i{display:block;height:100%}
 .bar button{min-height:46px;border-radius:23px;border:2px solid #cdeccf;background:transparent;color:#fff;padding:0 14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 
+.bar .in{grid-template-columns:auto minmax(0,1fr) auto auto}
+.bar #mic{width:46px;padding:0;justify-content:center;flex:none}
+.bar #mic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.bar #mic.rec{background:#d6453a;border-color:#ffd2cc;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 8px rgba(214,69,58,.25)}}
+@media(prefers-reduced-motion:reduce){.bar #mic.rec{animation:none}}
+.vlist{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 #sheet{position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
 #sheet .in{background:var(--card);width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
@@ -224,6 +231,7 @@ html.fd .edgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 <div class="bar"><div class="in">
   <svg class="calc" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3"/><rect x="10" y="7" width="12" height="5" rx="1"/><path d="M11 17h.01M16 17h.01M21 17h.01M11 21h.01M16 21h.01M21 21h.01M11 25h.01M16 25h.01M21 25h.01"/></svg>
   <div><div class="t" id="bt"></div><div class="mix" id="mixbar"></div></div>
+  <button id="mic" aria-label="สั่งด้วยเสียง" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
   <button id="openSum">สรุปการชั่ง <span aria-hidden="true">›</span></button>
 </div></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sumTitle"><div class="in">
@@ -366,7 +374,7 @@ function viewGroups(){
 function viewSet(){
   const G=cg();
   const ed=list=>`<div class="edgrid">${list.map(it=>`<div class="edi"><div class="er3"><button class="icb" id="ib-${esc(it.id)}" data-pick="${esc(it.id)}" aria-label="เปลี่ยนรูป ${esc(it.name)}" aria-expanded="false">${iconFor(it)}</button><input data-nm="${esc(it.id)}" value="${esc(it.name)}" placeholder="ชื่อส่วนผสม" aria-label="ชื่อส่วนผสม"><button class="btn del" data-del="${esc(it.id)}">ลบ</button></div><div class="pick" id="pk-${esc(it.id)}" hidden>${Object.keys(IC).map(k=>`<button data-setic="${k}" data-it="${esc(it.id)}" aria-label="${ICL[k]}" aria-pressed="${icKey(it)===k}">${svgIc(k,'')}<span>${ICL[k]}</span></button>`).join('')}</div></div>`).join('')}</div>`;
-  return `<div class="mx"><div class="mxL">`+chips()+`<div class="panel"><h2>ข้อมูล</h2><div class="acts" style="margin-top:0"><button class="btn" data-a="clear">ล้าง % กลุ่มนี้</button><button class="btn" data-a="ex">ใส่ตัวอย่างใหม่ทั้งหมด</button></div><p class="hint" style="margin-top:10px">แอปจำข้อมูลไว้ในเครื่องนี้อัตโนมัติ เปิดจากเครื่องอื่นจะยังไม่เห็น</p></div><div class="panel"><h2>ลองดูหน้าตาแบบจอคอม</h2><p class="hint">ย่อหน้าจอคอมให้พอดีมือถือ ตัวหนังสือจะเล็กลง ใช้ดูหน้าตาเท่านั้น</p><button class="btn pri" data-a="fd" style="margin-top:10px;width:100%">ดูแบบจอคอม</button></div>`+`</div><div class="mxR">`+`<div class="panel"><h2>รายการส่วนผสม · ${esc(G.name)}</h2><p class="hint">แตะรูปเพื่อเปลี่ยนเป็นรูปอื่น</p><h3 class="sec" style="margin-top:4px">ส่วนผสมหลัก</h3>${ed(G.items.filter(i=>!i.g))}<button class="btn add" data-add="0">+ เพิ่มส่วนผสมหลัก</button><h3 class="sec">ใช้แทนกันได้</h3>${ed(G.items.filter(i=>i.g))}<button class="btn add" data-add="1">+ เพิ่มในกลุ่มใช้แทนกันได้</button></div>`+`</div></div>`;
+  return `<div class="mx"><div class="mxL">`+chips()+`<div class="panel"><h2>ข้อมูล</h2><div class="acts" style="margin-top:0"><button class="btn" data-a="clear">ล้าง % กลุ่มนี้</button><button class="btn" data-a="ex">ใส่ตัวอย่างใหม่ทั้งหมด</button></div><p class="hint" style="margin-top:10px">แอปจำข้อมูลไว้ในเครื่องนี้อัตโนมัติ เปิดจากเครื่องอื่นจะยังไม่เห็น</p></div><div class="panel"><h2>สั่งด้วยเสียง</h2><p class="hint">กดปุ่มไมค์ที่แถบเขียวด้านล่าง แล้วพูด เช่น</p><ul class="vlist hint"><li>“ฟาง 30 เปอร์เซ็นต์”</li><li>“เพิ่มรำข้าว 2” หรือ “ลดเกลือ 1”</li><li>“ปิดกากเบียร์” / “เปิดกากเบียร์”</li><li>“วัวท้อง 5 ตัว ตัวละ 8 กิโล วันละ 2 มื้อ”</li><li>“เลือกวัวป่วย” · “หน้าทั้งฝูง” · “สรุปการชั่ง”</li></ul><p class="hint" style="margin-top:8px">ต้องต่ออินเทอร์เน็ต ถ้าฟังผิด กด “เอาคืน” ได้</p></div><div class="panel"><h2>ลองดูหน้าตาแบบจอคอม</h2><p class="hint">ย่อหน้าจอคอมให้พอดีมือถือ ตัวหนังสือจะเล็กลง ใช้ดูหน้าตาเท่านั้น</p><button class="btn pri" data-a="fd" style="margin-top:10px;width:100%">ดูแบบจอคอม</button></div>`+`</div><div class="mxR">`+`<div class="panel"><h2>รายการส่วนผสม · ${esc(G.name)}</h2><p class="hint">แตะรูปเพื่อเปลี่ยนเป็นรูปอื่น</p><h3 class="sec" style="margin-top:4px">ส่วนผสมหลัก</h3>${ed(G.items.filter(i=>!i.g))}<button class="btn add" data-add="0">+ เพิ่มส่วนผสมหลัก</button><h3 class="sec">ใช้แทนกันได้</h3>${ed(G.items.filter(i=>i.g))}<button class="btn add" data-add="1">+ เพิ่มในกลุ่มใช้แทนกันได้</button></div>`+`</div></div>`;
 }
 let DESK=null,instState='unavailable';
 function instUI(){
@@ -425,7 +433,7 @@ function listText(){
   if(out.length===1)out.push('ยังไม่มีกลุ่มที่ใส่ข้อมูลครบ');
   return out.join('\n');
 }
-function toast(t,fn){undoFn=fn;$('tmsg').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)}
+function toast(t,fn){undoFn=fn;$('undo').hidden=!fn;$('tmsg').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)}
 function msg(t,pre){for(const m of document.querySelectorAll('#msg')){m.textContent=t;if(pre){const p=document.createElement('pre');p.className='cp';p.textContent=pre;m.append(p)}}}
 function setPct(it,v){it.pct=v;const r=$('r-'+it.id),p=$('p-'+it.id),n=num(v);if(r)r.value=isNaN(n)?0:Math.min(100,n);if(p&&p!==document.activeElement)p.value=v}
 
@@ -495,6 +503,91 @@ try{const u=window.claude&&window.claude.use&&window.claude.use('desktop');
     instUI();
   },()=>{});
 }catch(e){}
+/* ---- สั่งด้วยเสียง ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const TDIG={'๐':0,'๑':1,'๒':2,'๓':3,'๔':4,'๕':5,'๖':6,'๗':7,'๘':8,'๙':9};
+const TW={'ศูนย์':0,'หนึ่ง':1,'เอ็ด':1,'สอง':2,'ยี่':2,'สาม':3,'สี่':4,'ห้า':5,'หก':6,'เจ็ด':7,'แปด':8,'เก้า':9};
+function thWords(s){
+  return s.replace(/(?:ศูนย์|หนึ่ง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน)+/g,w=>{
+    let tot=0,cur=0,i=0;const keys=Object.keys(TW).concat(['สิบ','ร้อย','พัน']);
+    while(i<w.length){const k=keys.find(k=>w.startsWith(k,i));if(!k)break;i+=k.length;
+      if(k==='สิบ'){tot+=(cur||1)*10;cur=0}else if(k==='ร้อย'){tot+=(cur||1)*100;cur=0}else if(k==='พัน'){tot+=(cur||1)*1000;cur=0}else cur=TW[k]}
+    return ' '+(tot+cur)+' ';
+  });
+}
+const vnorm=s=>String(s).toLowerCase().replace(/(\d)\s*\.\s*(\d)/g,'$1\u2219$2').replace(/[\s\-_.]/g,'').replace(/\u2219/g,'.');
+function vText(raw){
+  let t=String(raw).replace(/[๐-๙]/g,c=>TDIG[c]);
+  t=t.replace(/เอ็?น\s?แฟ[คกซ]/g,' nfac ').replace(/เอ\s?จี\s?เอ็?ม/g,' agm ').replace(/สวี[ทต]/g,' sweet ');
+  t=thWords(t);
+  t=t.replace(/(\d)\s*(?:จุด|\.)\s*(\d)/g,'$1.$2').replace(/(\d)\s*ครึ่ง/g,'$1.5').replace(/(\d),(\d{3})/g,'$1$2');
+  return t.replace(/\s+/g,' ').trim();
+}
+function itemKeys(it){
+  const n=vnorm(it.name);if(!n)return [];
+  const k=[n];const lat=n.replace(/[^a-z0-9]/g,'');if(lat.length>=3)k.push(lat);
+  const w=String(it.name).trim().split(/\s+/)[0];if(w&&vnorm(w).length>=3)k.push(vnorm(w));
+  for(const p of ['หญ้า','ฟาง','เกลือ','ข้าวโพด','รำ','กากเบียร์','สำเร็จรูป','sweet','nfac','agm'])if(n.includes(p))k.push(p);
+  return [...new Set(k)];
+}
+function vRun(raw){
+  const t=vText(raw),z=vnorm(t),G=cg(),old=snap(),done=[];
+  const go=v=>{S.view=v;done.push('เปิดหน้า'+({mix:'สูตร',herd:'ทั้งฝูง',groups:'กลุ่มวัว',set:'ตั้งค่า'})[v])};
+  if(/ปิด(หน้า)?สรุป/.test(z)){$('sheet').hidden=true;return {msg:'ปิดสรุปการชั่งแล้ว'}}
+  if(typeof fdChip==='function'&&/(แบบ|หน้า|จอ)คอม/.test(z)&&window.innerWidth<900){try{localStorage.setItem(FDK,'1')}catch(e){}applyFD();render();return {msg:'เปลี่ยนเป็นแบบจอคอมแล้ว'}}
+  if(typeof fdChip==='function'&&/(แบบ|หน้า|จอ)มือถือ/.test(z)){try{localStorage.removeItem(FDK)}catch(e){}applyFD();render();return {msg:'เปลี่ยนเป็นแบบมือถือแล้ว'}}
+  // เลือกกลุ่ม
+  let grp=null,gl=0;
+  for(const g of S.groups){const n=vnorm(g.name);if(!n)continue;const keys=[n];const s2=n.replace(/^วัว/,'');if(s2.length>=2&&s2!==n)keys.push(s2);
+    for(const k of keys)if(z.includes(k)&&k.length>gl){grp=g;gl=k.length}}
+  let rest=z;
+  if(grp){if(grp.id!==S.cur){S.cur=grp.id;done.push('เลือก'+grp.name)}for(const k of [vnorm(grp.name),vnorm(grp.name).replace(/^วัว/,'')])if(k)rest=rest.split(k).join(' ')}
+  const T=cg();
+  // ส่วนผสม
+  let it=null,il=0,key='';
+  for(const x of T.items)for(const k of itemKeys(x))if(rest.includes(k)&&k.length>il){it=x;il=k.length;key=k}
+  if(it){
+    const r=rest.split(key).join(' '),nums=(r.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(/เปิด/.test(r)&&!nums.length){it.on=true;done.push('เปิด '+it.name)}
+    else if(/ปิด/.test(r)&&!nums.length){it.on=false;done.push('ปิด '+it.name)}
+    else if(nums.length){
+      let v=nums[0],p=num(it.pct);if(isNaN(p))p=0;
+      if(/เพิ่ม|บวก/.test(r))v=p+v;else if(/ลด|ลบ/.test(r))v=Math.max(0,p-v);
+      v=r2(Math.min(100,v));it.pct=String(v);it.on=true;done.push(`${it.name} ${v}%`);
+    }else done.push('เจอ '+it.name+' แต่ไม่ได้ยินตัวเลข');
+    if(S.view!=='mix')go('mix');
+  }else{
+    let m;
+    if((m=rest.match(/ตัวละ(\d+(?:\.\d+)?)/))||(m=rest.match(/(\d+(?:\.\d+)?)(?:กก|กิโล)\w*?ต่อตัว/))){T.per=String(m[1]);done.push(`ตัวละ ${m[1]} กก./วัน`)}
+    if((m=rest.match(/(\d+)ตัว(?!ละ)/))||(m=rest.match(/จำนวน(?:วัว)?(\d+)/))){T.heads=String(m[1]);done.push(`${m[1]} ตัว`)}
+    if((m=rest.match(/(\d+)มื้อ(?!ละ)/))||(m=rest.match(/มื้อ(\d+)(?!\d*(?:กก|กิโล))/))){T.meals=String(m[1]);done.push(`วันละ ${m[1]} มื้อ`)}
+    if(!done.length||grp&&done.length===1){
+      if(/ทั้งฝูง|รวมฝูง/.test(z))go('herd');
+      else if(/ตั้งค่า/.test(z))go('set');
+      else if(/หน้ากลุ่ม|กลุ่มวัว|ทุกกลุ่ม/.test(z))go('groups');
+      else if(/สูตร/.test(z))go('mix');
+    }
+    if(!done.length&&/สรุป|ชั่ง/.test(z)){render();$('sheet').hidden=false;sumFill();return {msg:'เปิดสรุปการชั่งแล้ว'}}
+  }
+  if(!done.length)return {msg:`ได้ยินว่า “${raw}” แต่ยังไม่เข้าใจ ลองดูตัวอย่างคำสั่งในหน้าตั้งค่า`};
+  render();save();
+  return {msg:done.join(' · '),undo:()=>{S=old;render();save()}};
+}
+let vRec=null;
+function vStart(){
+  const b=$('mic');
+  if(!SR){toast('เครื่องหรือเบราว์เซอร์นี้ยังสั่งด้วยเสียงไม่ได้ ลองเปิดใน Chrome, Edge หรือ Safari',null);return}
+  if(vRec){vRec.stop();return}
+  const r=new SR();vRec=r;r.lang='th-TH';r.interimResults=false;r.maxAlternatives=3;
+  b.classList.add('rec');b.setAttribute('aria-pressed','true');toast('กำลังฟัง… พูดได้เลย',null);
+  r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);let res=null;
+    for(const a of alts){const x=vRun(a);if(x.undo){res={...x,heard:a};break}if(!res)res={...x,heard:a}}
+    toast(res.undo?`“${res.heard}” → ${res.msg}`:res.msg,res.undo||null)};
+  r.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'ยังใช้ไมค์ไม่ได้ ลองกดอนุญาตไมค์ หรือเปิดลิงก์แอปในเบราว์เซอร์':e.error==='no-speech'?'ไม่ได้ยินเสียง ลองกดไมค์แล้วพูดใหม่':e.error==='network'?'สั่งด้วยเสียงต้องต่ออินเทอร์เน็ต':'สั่งด้วยเสียงไม่สำเร็จ ลองใหม่อีกครั้ง',null)};
+  r.onend=()=>{vRec=null;b.classList.remove('rec');b.setAttribute('aria-pressed','false')};
+  try{r.start()}catch(e){vRec=null;b.classList.remove('rec');toast('สั่งด้วยเสียงไม่สำเร็จ ลองใหม่อีกครั้ง',null)}
+}
+$('mic').addEventListener('click',vStart);
 }
 </script>
 </body>
